@@ -1,0 +1,27 @@
+[Unit]
+Description=NanoPC-T6 HDMI USB IPKVM
+After=network.target nanopc-ipkvm-gadget.service
+Requires=nanopc-ipkvm-gadget.service
+
+[Service]
+Type=simple
+User=ipkvm
+Group=ipkvm
+SupplementaryGroups=video
+WorkingDirectory=/home/pi/IPKVM
+RuntimeDirectory=nanopc-ipkvm
+RuntimeDirectoryMode=0755
+ExecStart=/usr/bin/python3 -m ipkvm.server --config /etc/nanopc-ipkvm/config.json
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/run/nanopc-ipkvm
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

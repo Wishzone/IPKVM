@@ -1,0 +1,16 @@
+[Unit]
+Description=Prepare NanoPC-T6 USB HID and HDMI EDID
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+Before=nanopc-ipkvm.service
+
+[Service]
+Type=oneshot
+RuntimeDirectory=nanopc-ipkvm-gadget
+RuntimeDirectoryMode=0755
+ExecStart=/usr/local/sbin/nanopc-ipkvm-gadget
+RemainAfterExit=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

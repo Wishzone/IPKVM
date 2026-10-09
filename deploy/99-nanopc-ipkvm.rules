@@ -1,0 +1,1 @@
+KERNEL=="hidg*", GROUP="ipkvm", MODE="0660"
