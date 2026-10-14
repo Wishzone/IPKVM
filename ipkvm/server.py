@@ -49,6 +49,7 @@ class Server:
             web.get('/login', self.login_page), web.post('/api/login', self.login),
             web.post('/api/logout', self.logout), web.get('/', self.index),
             web.get('/assets/app.js', self.asset), web.get('/assets/style.css', self.asset),
+            web.get('/assets/fullscreen.css', self.asset),
             web.get('/api/status', self.status), web.post('/api/video', self.configure),
             web.get('/snapshot.jpg', self.snapshot), web.get('/stream.mjpg', self.stream),
             web.get('/ws', self.websocket),

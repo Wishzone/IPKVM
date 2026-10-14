@@ -24,7 +24,14 @@ MODIFIERS = dict(ControlLeft=1, ShiftLeft=2, AltLeft=4, MetaLeft=8,
                  ControlRight=16, ShiftRight=32, AltRight=64, MetaRight=128)
 SHORTCUTS = {'ctrl-alt-del': ['ControlLeft', 'AltLeft', 'Delete'],
              'alt-tab': ['AltLeft', 'Tab'], 'win': ['MetaLeft'],
-             'f12': ['F12'], 'ctrl-esc': ['ControlLeft', 'Escape']}
+             'f12': ['F12'], 'ctrl-esc': ['ControlLeft', 'Escape'],
+             'ctrl-shift-esc': ['ControlLeft', 'ShiftLeft', 'Escape'],
+             'esc': ['Escape'], 'tab': ['Tab'], 'enter': ['Enter'],
+             'backspace': ['Backspace'], 'delete': ['Delete'],
+             'print-screen': ['PrintScreen'], 'pause': ['Pause'],
+             'arrow-up': ['ArrowUp'], 'arrow-down': ['ArrowDown'],
+             'arrow-left': ['ArrowLeft'], 'arrow-right': ['ArrowRight']}
+SHORTCUTS.update({f'f{i}': [f'F{i}'] for i in range(1, 13)})
 
 
 def keyboard_report(pressed):

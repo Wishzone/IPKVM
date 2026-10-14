@@ -106,6 +106,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(h.buttons, 0)
         self.assertTrue(h.needs_reset)
 
+    def test_virtual_reserved_keys_and_modifier_restoration(self):
+        h = MemoryHID()
+        h.acquire('a')
+        h.action('a', dict(type='key', code='ShiftLeft', down=True))
+        for name, codes in [('esc', ['Escape']), ('tab', ['Tab']), ('f5', ['F5']),
+                            ('ctrl-shift-esc', ['ControlLeft', 'ShiftLeft', 'Escape'])]:
+            with patch('ipkvm.hid.time.sleep'):
+                h.action('a', dict(type='shortcut', name=name))
+            self.assertEqual(h.reports[-2], ('keyboard', keyboard_report(codes)))
+            self.assertEqual(h.reports[-1], ('keyboard', keyboard_report({'ShiftLeft'})))
+        self.assertEqual(keyboard_report({'Escape'})[2], 41)
+
     def test_nonblocking_report_retry(self):
         h = HID()
         h.paths = {'keyboard': '/dev/hidg0'}
